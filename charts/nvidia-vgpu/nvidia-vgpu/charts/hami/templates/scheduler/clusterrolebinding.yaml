@@ -33,10 +33,7 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  {{- $crbName := include "hami-vgpu.scheduler" . }}
-  {{- $existing := lookup "rbac.authorization.k8s.io/v1" "ClusterRoleBinding" "" $crbName }}
-  {{- $keepClusterAdmin := and .Release.IsUpgrade (not (empty $existing)) (eq $existing.roleRef.name "cluster-admin") }}
-  name: {{ ternary "cluster-admin" (include "hami-vgpu.scheduler" .) $keepClusterAdmin }}
+  name: {{ include "hami-vgpu.scheduler" . }}
   labels:
     app.kubernetes.io/component: "hami-scheduler"
     {{- include "hami-vgpu.labels" . | nindent 4 }}

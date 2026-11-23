@@ -293,10 +293,11 @@ EOF
       close(blockfile)
     }
     {
-      if ($0 == "  name: {{ include \"hami-vgpu.scheduler\" . }}") {
+      if (previous == "  kind: ClusterRole" && $0 == "  name: {{ include \"hami-vgpu.scheduler\" . }}") {
         for (i = 1; i <= n; i++) print block[i]
         next
       }
+      previous = $0
       print
     }
   ' "$target_file" > "$tmp_out" && mv "$tmp_out" "$target_file"
